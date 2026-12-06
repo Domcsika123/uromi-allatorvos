@@ -14,6 +14,36 @@
   setHH(); addEventListener("resize", setHH);
   if (document.fonts) document.fonts.ready.then(setHH);
 
+  /* in-page links: scroll so the section starts exactly under the header,
+     then re-check once scrolling stops (late images can shift the layout) */
+  const goTo = (el, smooth) => {
+    const y = () => Math.max(0, el.getBoundingClientRect().top + scrollY - $(".top").offsetHeight);
+    scrollTo({ top: y(), behavior: smooth && !reduced ? "smooth" : "auto" });
+    let last = -1, still = 0;
+    const check = () => {
+      if (Math.abs(scrollY - last) < 1) still++; else still = 0;
+      last = scrollY;
+      if (still < 4) return requestAnimationFrame(check);
+      const d = el.getBoundingClientRect().top - $(".top").offsetHeight;
+      if (Math.abs(d) > 1) scrollTo({ top: y(), behavior: "auto" });
+    };
+    requestAnimationFrame(check);
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute("data-totop")) return;
+    const id = a.getAttribute("href").slice(1);
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    history.replaceState(null, "", "#" + id);
+    goTo(el, true);
+  });
+  if (location.hash.length > 1) {
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) addEventListener("load", () => goTo(el, false));
+  }
+
   /* ---------- back to top from the logo ---------- */
   $$("[data-totop]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
