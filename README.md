@@ -5,10 +5,10 @@ Az [uromiallatorvos.hu](https://uromiallatorvos.hu/) tartalmára épülő, újra
 **Élő oldal:** https://domcsika123.github.io/uromi-allatorvos/
 
 ## Mi van benne
-- **Interaktív röntgen** – a kurzor (mobilon az ujj) alatt átvilágítjuk a kutyát: csontváz, dobogó szív, és a lapockák között megtalált mikrochip.
-- **Élő EKG-monitor** – budapesti idő szerint mutatja, nyitva van-e a rendelő, ügyelet van-e, vagy éjszaka a budapesti non-stop klinikákhoz kell fordulni. A ritmus és a szín az állapottal változik.
+- **Bento kezdőoldal** valódi rendelői fotókkal, élő EKG-státusszal (nyitva / ügyelet / éjszaka) és „ma rendel” jelzéssel.
+- **360°-os panoráma** a rendelőről, egérrel vagy ujjal forgatható.
 - **24 órás számlap** – hétköznap / szombat / vasárnap bontásban, ki hívható mikor.
 - **„Ki a páciens?”** – fajok szerint szűrhető szolgáltatáslista, az ultrahang sorában élő „ultrahangkép”.
-- **Kórlap-fülek** a csapat bemutatásához.
+- **Csapat** fotókkal, heti rendelési beosztással.
 
-Egyszerű HTML + CSS + JS, build lépés nélkül. A képek az eredeti oldalról töltődnek.
+Egyszerű HTML + CSS + JS, build lépés nélkül. A képek az eredeti oldalról származnak, az `img/` mappában.
