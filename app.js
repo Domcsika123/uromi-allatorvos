@@ -77,6 +77,13 @@
     renderToday();
     if (kind === state) return;
     state = kind; tile.dataset.state = kind; pill.dataset.state = kind;
+    const dc = $("[data-dock-call]"), dt = $("[data-dock-call-txt]");
+    if (dc) {
+      const urgent = kind === "oncall" || kind === "partner";
+      dc.href = "tel:" + (urgent ? PHONE.oncall : PHONE.clinic);
+      dc.classList.toggle("is-urgent", kind === "oncall");
+      dt.textContent = kind === "oncall" ? "Ügyelet" : "Hívás";
+    }
     const next = nextOpen(dow, mins), endT = hm(end % 1440);
     const T = $("[data-status-title]"), D = $("[data-status-detail]"), A = $("[data-status-actions]"), S = $("[data-status-short]");
     const book = `<a class="btn btn--ghost btn--sm" href="${BOOK}" target="_blank" rel="noopener">Foglalás</a>`;
@@ -372,6 +379,39 @@
       });
     });
     sel(tabs.find(b => b.dataset.daytype === dialType));
+  })();
+
+  /* ---------- mobile carousels: counter + progress ---------- */
+  $$("[data-carousel]").forEach(track => {
+    const dots = track.nextElementSibling;
+    if (!dots || !dots.classList.contains("dots")) return;
+    const count = $("[data-count]", dots), bar = $("[data-bar]", dots);
+    const update = () => {
+      const items = [...track.children].filter(el => !el.hidden);
+      if (!items.length) return;
+      const w = items[0].getBoundingClientRect().width + 12;
+      const i = Math.min(items.length - 1, Math.round(track.scrollLeft / w));
+      count.textContent = `${i + 1} / ${items.length}`;
+      const frac = 1 / items.length;
+      bar.style.width = (frac * 100) + "%";
+      const max = track.scrollWidth - track.clientWidth;
+      bar.style.transform = `translateX(${max > 0 ? (track.scrollLeft / max) * (items.length - 1) * 100 : 0}%)`;
+    };
+    track.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    track._update = () => { track.scrollLeft = 0; update(); };
+    update();
+  });
+  $$("[data-species] button").forEach(b => b.addEventListener("click", () => { const t = $("[data-services]"); t._update && t._update(); }));
+
+  /* ---------- mobile bottom dock ---------- */
+  (() => {
+    const dock = $("[data-dock]"), hero = $(".t-hero"), cta = $(".bigcta");
+    if (!dock || !hero) return;
+    let pastHero = false, atFoot = false;
+    const set = () => dock.classList.toggle("is-on", pastHero && !atFoot);
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; set(); }).observe(hero);
+    new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; set(); }).observe($(".foot"));
   })();
 
   renderStatus();

@@ -122,7 +122,8 @@
     <div class="care__visual" aria-hidden="true">
       <div class="frame" data-frame></div>
     </div>
-    <ol class="svc" data-services></ol>
+    <ol class="svc" data-services data-carousel></ol>
+    <div class="dots" data-dots-for="svc" aria-hidden="true"><span class="dots__count" data-count></span><span class="dots__bar"><i data-bar></i></span></div>
   </div>
 </section>
 
@@ -132,7 +133,8 @@
     <h2 id="team-title" class="h2">Ismerős arcok</h2>
     <p class="team__intro">A heti beosztás alapján jelöljük, ki rendel ma. A pontos időpontokat a foglalóban látja.</p>
   </div>
-  <div class="team__grid" data-team></div>
+  <div class="team__grid" data-team data-carousel></div>
+  <div class="dots" data-dots-for="team" aria-hidden="true"><span class="dots__count" data-count></span><span class="dots__bar"><i data-bar></i></span></div>
 </section>
 
 <!-- ============ PANORAMA ============ -->
@@ -237,6 +239,14 @@
 </a>
 
 </main>
+
+<nav class="dock" data-dock aria-label="Gyors elérés">
+  <a class="dock__btn dock__btn--call" href="tel:+3626350698" data-dock-call>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" fill="currentColor"/></svg>
+    <span data-dock-call-txt>Hívás</span>
+  </a>
+  <a class="dock__btn dock__btn--book" href="https://uromiallatorvosirendelo.booked4.us/public/" target="_blank" rel="noopener">Időpontot foglalok</a>
+</nav>
 
 <footer class="foot">
   <p class="foot__brand">Ürömi Állatorvosi Rendelő</p>
