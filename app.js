@@ -9,6 +9,11 @@
   const hm = m => `${Math.floor(m / 60)}:${pad(m % 60)}`;
   const hhmm = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
 
+  /* ---------- exact anchor offset = sticky header height ---------- */
+  const setHH = () => { const t = $(".top"); if (t) document.documentElement.style.setProperty("--hh", t.offsetHeight + "px"); };
+  setHH(); addEventListener("resize", setHH);
+  if (document.fonts) document.fonts.ready.then(setHH);
+
   /* ---------- back to top from the logo ---------- */
   $$("[data-totop]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
