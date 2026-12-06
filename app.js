@@ -107,7 +107,6 @@
     const { dow, mins } = now();
     const [kind, , end] = segAt(dow, mins);
     $("[data-clock]").textContent = hhmm(mins);
-    const dn = $("[data-dial-now]"); if (dn) dn.textContent = hhmm(mins);
     if (!$(".dial.has-hi")) renderDial();
     renderToday();
     if (kind === state) return;
@@ -360,29 +359,65 @@
     const [x0, y0] = p(a0), [x1, y1] = p(a1);
     return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
   };
-  function renderDial() {
+  const PRIO = ["open", "partner", "closed", "oncall", "night"];
+  const DT_NAME = { weekday: "Hétköznap", saturday: "Szombat", sunday: "Vasárnap, ünnep" };
+  let dialSeen = false;
+  function dialCenter(kind) {
+    const lbl = $("[data-dial-label]"), t = $("[data-dial-now]"); if (!lbl) return;
+    const { dow, mins } = now(), today = dayType(dow) === dialType;
+    if (kind) {
+      const r = DAYS[dialType].filter(s => s[0] === kind).map(([, a, b]) => `${hm(a)}–${hm(b === 1440 ? 0 : b)}`).join(", ");
+      t.textContent = r.split(", ")[0]; t.classList.add("is-range");
+      lbl.textContent = KIND[kind].name; lbl.style.color = kind === "closed" ? "#4B5B73" : kind === "partner" ? "#A87410" : KIND[kind].color;
+    } else if (today) {
+      const k = segAt(dow, mins)[0];
+      t.textContent = hhmm(mins); t.classList.remove("is-range");
+      lbl.textContent = "Most: " + KIND[k].name; lbl.style.color = k === "closed" ? "#4B5B73" : k === "partner" ? "#A87410" : KIND[k].color;
+    } else {
+      t.textContent = DT_NAME[dialType]; t.classList.add("is-range");
+      lbl.textContent = "Mutasson egy színes szakaszra"; lbl.style.color = "";
+    }
+  }
+  function renderDial(animate) {
     const svg = $("[data-dial]"), legend = $("[data-legend]"); if (!svg) return;
     const { dow, mins } = now(), today = dayType(dow) === dialType;
+    const nowK = today ? segAt(dow, mins)[0] : null;
+    const anim = animate && !reduced;
     svg.innerHTML = "";
+    svg.classList.toggle("is-anim", !!anim);
     svg.appendChild(svgEl("circle", { r: 124, fill: "none", stroke: "#EEF3F9", "stroke-width": 28 }));
     const segs = DAYS[dialType];
-    segs.forEach(([k, a, b]) => {
-      const p = svgEl("path", { d: arc(124, a / 1440 * Math.PI * 2 + .014, b / 1440 * Math.PI * 2 - .014), fill: "none", stroke: KIND[k].color, "stroke-width": 28, "stroke-linecap": "round", class: "dial-seg", "data-kind": k });
-      const t = svgEl("title"); t.textContent = `${KIND[k].name}: ${hm(a)}–${hm(b)}`; p.appendChild(t); svg.appendChild(p);
-    });
+    // hour ticks
     for (let h = 0; h < 24; h++) {
-      const a = h / 24 * Math.PI * 2, major = h % 3 === 0, r0 = 146, r1 = major ? 154 : 150;
-      svg.appendChild(svgEl("line", { x1: r0 * Math.sin(a), y1: -r0 * Math.cos(a), x2: r1 * Math.sin(a), y2: -r1 * Math.cos(a), stroke: "rgba(11,29,58,.3)", "stroke-width": major ? 1.6 : 1 }));
-      if (major) { const t = svgEl("text", { x: 165 * Math.sin(a), y: -165 * Math.cos(a) + 4, "text-anchor": "middle", class: "dial-hour" }); t.textContent = h; svg.appendChild(t); }
+      const a = h / 24 * Math.PI * 2, r0 = 144, r1 = h % 6 === 0 ? 152 : 148;
+      svg.appendChild(svgEl("line", { x1: r0 * Math.sin(a), y1: -r0 * Math.cos(a), x2: r1 * Math.sin(a), y2: -r1 * Math.cos(a), stroke: "rgba(11,29,58,.25)", "stroke-width": h % 6 === 0 ? 1.6 : 1 }));
     }
+    // segments + boundary labels
+    const bounds = new Set();
+    segs.forEach(([k, a, b], i) => {
+      const p = svgEl("path", { d: arc(124, a / 1440 * Math.PI * 2 + .014, b / 1440 * Math.PI * 2 - .014), fill: "none", stroke: KIND[k].color, "stroke-width": 28, "stroke-linecap": "butt", class: "dial-seg" + (nowK ? (k === nowK && mins >= a && mins < b ? " is-now" : " is-other") : ""), "data-kind": k, pathLength: 1 });
+      if (anim) p.style.animationDelay = (i * 0.12) + "s";
+      const t = svgEl("title"); t.textContent = `${KIND[k].name}: ${hm(a)}–${hm(b)}`; p.appendChild(t); svg.appendChild(p);
+      if (a > 0) bounds.add(a);
+    });
+    bounds.add(0);
+    bounds.forEach(m => {
+      const a = m / 1440 * Math.PI * 2;
+      const t = svgEl("text", { x: 164 * Math.sin(a), y: -164 * Math.cos(a) + 4, "text-anchor": "middle", class: "dial-hour" });
+      t.textContent = hm(m).replace(":00", ""); svg.appendChild(t);
+    });
+    // hand
     if (today) {
-      const a = mins / 1440 * Math.PI * 2;
-      svg.appendChild(svgEl("line", { x1: 78 * Math.sin(a), y1: -78 * Math.cos(a), x2: 144 * Math.sin(a), y2: -144 * Math.cos(a), class: "dial-hand" }));
-      svg.appendChild(svgEl("circle", { cx: 144 * Math.sin(a), cy: -144 * Math.cos(a), r: 6, fill: "#0B1D3A" }));
+      const deg = mins / 1440 * 360;
+      const g = svgEl("g", { class: "dial-hand-g" }); g.style.setProperty("--deg", deg + "deg");
+      if (anim) g.style.animationDelay = (segs.length * 0.12) + "s";
+      g.appendChild(svgEl("line", { x1: 0, y1: -100, x2: 0, y2: -150, class: "dial-hand" }));
+      g.appendChild(svgEl("circle", { cx: 0, cy: -124, r: 18, class: "dial-pulse", fill: "none", stroke: KIND[nowK].color }));
+      g.appendChild(svgEl("circle", { cx: 0, cy: -124, r: 9, fill: "#fff", stroke: "#0B1D3A", "stroke-width": 4 }));
+      svg.appendChild(g);
     }
-    $(".dial__center").style.opacity = today ? 1 : .25;
-    const order = []; segs.forEach(([k]) => { if (!order.includes(k)) order.push(k); });
-    const nowK = today ? segAt(dow, mins)[0] : null;
+    dialCenter(null);
+    const order = PRIO.filter(k => segs.some(s => s[0] === k));
     legend.innerHTML = order.map(k => {
       const r = segs.filter(s => s[0] === k).map(([, a, b]) => `${hm(a)}–${hm(b === 1440 ? 0 : b)}`).join(", ");
       return `<li data-kind="${k}" class="${k === nowK ? "is-now" : ""}"><span class="sw" style="background:${KIND[k].color}"></span><strong>${KIND[k].name}</strong><span class="when">${r}</span><span class="how">${KIND[k].how}</span></li>`;
@@ -392,6 +427,7 @@
     const dial = $(".dial"), svg = $("[data-dial]"), legend = $("[data-legend]");
     const hi = k => {
       dial.classList.toggle("has-hi", !!k);
+      dialCenter(k);
       $$(".dial-seg", svg).forEach(p => p.classList.toggle("is-hi", p.dataset.kind === k));
       $$("li", legend).forEach(li => li.classList.toggle("is-hi", li.dataset.kind === k));
     };
@@ -400,7 +436,7 @@
     legend.addEventListener("pointerover", e => { const li = e.target.closest("li"); if (li) hi(li.dataset.kind); });
     legend.addEventListener("pointerleave", () => hi(null));
     const tabs = $$("[data-daytype]");
-    const sel = b => { tabs.forEach(x => { x.setAttribute("aria-selected", x === b ? "true" : "false"); x.tabIndex = x === b ? 0 : -1; }); dialType = b.dataset.daytype; renderDial(); };
+    const sel = b => { tabs.forEach(x => { x.setAttribute("aria-selected", x === b ? "true" : "false"); x.tabIndex = x === b ? 0 : -1; }); dialType = b.dataset.daytype; renderDial(dialSeen); };
     tabs.forEach((b, i) => {
       b.addEventListener("click", () => sel(b));
       b.addEventListener("keydown", e => {
@@ -409,6 +445,9 @@
       });
     });
     sel(tabs.find(b => b.dataset.daytype === dialType));
+    new IntersectionObserver((es, o) => es.forEach(e => {
+      if (e.isIntersecting) { dialSeen = true; renderDial(true); o.disconnect(); }
+    }), { threshold: .4 }).observe(dial);
   })();
 
   /* ---------- mobile carousels: counter + progress ---------- */

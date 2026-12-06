@@ -8,12 +8,13 @@
 <meta name="theme-color" content="#0B1D3A">
 <meta property="og:title" content="Ürömi Állatorvosi Rendelő">
 <meta property="og:description" content="Kisállat-rendelő Ürömön, a Dózsa György út 9.-ben. Online időpontfoglalás, ügyelet.">
-<meta property="og:image" content="img/kutya-macska.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -21,10 +22,7 @@
 
 <header class="top">
   <a class="brand" href="#" data-totop aria-label="Ürömi Állatorvosi Rendelő, vissza az oldal tetejére">
-    <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
-      <rect x="1" y="1" width="42" height="42" rx="14" fill="currentColor"/>
-      <path d="M18 10h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#fff"/>
-    </svg>
+    <img class="brand__mark" src="img/logo-96.png" alt="" width="48" height="48">
     <span class="brand__name">Ürömi Állatorvos</span>
   </a>
   <nav class="nav" aria-label="Fő navigáció">
@@ -167,7 +165,7 @@
   <div class="day__body">
     <div class="dial">
       <svg viewBox="-170 -170 340 340" class="dial__svg" data-dial role="img" aria-label="24 órás számlap a rendelési időkkel és az ügyeletekkel"></svg>
-      <div class="dial__center" aria-hidden="true"><span data-dial-now>--:--</span><small>most</small></div>
+      <div class="dial__center" aria-hidden="true"><span data-dial-now>--:--</span><small data-dial-label>most</small></div>
     </div>
     <ol class="legend" data-legend></ol>
   </div>
@@ -245,7 +243,7 @@
 </nav>
 
 <footer class="foot">
-  <p class="foot__brand">Ürömi Állatorvosi Rendelő</p>
+  <p class="foot__brand"><img src="img/logo-96.png" alt="" width="40" height="40"> Ürömi Állatorvosi Rendelő</p>
   <nav class="foot__links" aria-label="Egyéb oldalak">
     <a href="https://www.facebook.com/UromiAllatorvosiRendelo" target="_blank" rel="noopener">Facebook</a>
     <a href="https://uromiallatorvos.hu/aktualis-akcio/" target="_blank" rel="noopener">Aktuális akció</a>
@@ -257,6 +255,6 @@
   <p class="foot__note">Ünnepnapokon a nyitvatartás eltérhet, indulás előtt érdemes telefonon egyeztetni.</p>
 </footer>
 
-<script src="app.js?v=7" defer></script>
+<script src="app.js?v=8" defer></script>
 </body>
 </html>
