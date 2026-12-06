@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ürömi Állatorvosi Rendelő – Üröm, Dózsa György út 9.</title>
+<meta name="description" content="Kisállat-rendelő Ürömön: ultrahang, röntgen, sebészet, fogászat, bőrgyógyászat, oltások, kutyakozmetika és fizioterápia. Online időpontfoglalás.">
+<meta name="theme-color" content="#0E2230">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="Ürömi Állatorvosi Rendelő – főoldal">
+    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M5 22h8l3-7 4 14 4-18 3 11h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <span class="brand__name">Ürömi<br>Állatorvos</span>
+  </a>
+  <nav class="nav" aria-label="Fő navigáció">
+    <a href="#nyitva">Nyitvatartás</a>
+    <a href="#szolgaltatasok">Ellátás</a>
+    <a href="#csapat">Csapat</a>
+    <a href="#tobb">Kozmetika &amp; fizio</a>
+    <a href="#kapcsolat">Kapcsolat</a>
+  </nav>
+  <a class="live" href="#nyitva" data-status-pill>
+    <span class="live__dot" aria-hidden="true"></span>
+    <span class="live__text" data-status-short>Állapot betöltése…</span>
+  </a>
+  <a class="btn btn--solid top__book" href="https://uromiallatorvosirendelo.booked4.us/public/" target="_blank" rel="noopener">Időpontot foglalok</a>
+</header>
+
+<main id="main">
+
+<!-- HERO: interactive X-ray -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <h1 id="hero-title" class="hero__title">Ami a bunda alatt van, azt is látjuk.</h1>
+    <p class="hero__lead">Kisállat-rendelő Ürömön, a Dózsa György út 9.-ben. Saját ultrahang és röntgen, sebészet, fogászat és bőrgyógyászat – kutyáknak, macskáknak, nyulaknak, görényeknek, tengerimalacoknak és baromfiknak.</p>
+    <div class="hero__actions">
+      <a class="btn btn--solid" href="https://uromiallatorvosirendelo.booked4.us/public/" target="_blank" rel="noopener">Időpontot foglalok online</a>
+      <a class="btn btn--line" href="tel:+3626350698">Hívom a rendelőt</a>
+    </div>
+    <p class="hero__hint" id="xray-hint">Vigye a kurzort a kutya fölé – vagy húzza rajta az ujját – és átvilágítjuk.</p>
+  </div>
+
+  <figure class="xray" data-xray aria-describedby="xray-hint">
+    <div class="xray__stage">
+      <!-- the dog, as you see it -->
+      <svg class="xray__layer xray__fur" viewBox="0 0 640 420" aria-hidden="true">
+        <g class="fur">
+          <path class="fur__tail" d="M160 176 Q104 160 86 96" fill="none" stroke-width="20" stroke-linecap="round"/>
+          <rect class="fur__far" x="214" y="240" width="25" height="122" rx="12"/>
+          <rect class="fur__far" x="442" y="238" width="24" height="126" rx="12"/>
+          <ellipse class="fur__far" cx="232" cy="364" rx="20" ry="9"/>
+          <ellipse class="fur__far" cx="460" cy="366" rx="20" ry="9"/>
+          <ellipse cx="300" cy="200" rx="152" ry="62"/>
+          <ellipse cx="200" cy="222" rx="56" ry="62"/>
+          <ellipse cx="418" cy="206" rx="62" ry="68"/>
+          <path d="M408 160 L462 92 L520 120 L476 214 Z"/>
+          <ellipse cx="500" cy="110" rx="50" ry="43"/>
+          <ellipse cx="550" cy="128" rx="40" ry="22"/>
+          <rect x="170" y="246" width="27" height="118" rx="13"/>
+          <rect x="400" y="236" width="27" height="128" rx="13"/>
+          <ellipse cx="190" cy="366" rx="22" ry="10"/>
+          <ellipse cx="420" cy="368" rx="22" ry="10"/>
+          <path class="fur__ear" d="M478 76 C452 92 452 140 470 158 C484 150 500 112 496 82 Z"/>
+        </g>
+        <circle class="fur__eye" cx="516" cy="102" r="5.5"/>
+        <ellipse class="fur__nose" cx="586" cy="120" rx="9" ry="7"/>
+        <path class="fur__mouth" d="M560 142 Q572 146 584 136" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="fur__collar" d="M444 132 Q470 176 500 162" fill="none" stroke-width="11" stroke-linecap="round"/>
+        <circle class="fur__tag" cx="474" cy="176" r="8"/>
+      </svg>
+
+      <!-- the same dog, on film -->
+      <svg class="xray__layer xray__film" viewBox="0 0 640 420" aria-hidden="true">
+        <defs>
+          <radialGradient id="filmGlow" cx="55%" cy="45%" r="70%">
+            <stop offset="0" stop-color="#16344a"/>
+            <stop offset="1" stop-color="#0a1823"/>
+          </radialGradient>
+          <filter id="boneBlur" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="0.6"/>
+          </filter>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <rect width="640" height="420" fill="url(#filmGlow)"/>
+        <!-- soft tissue ghost -->
+        <g class="ghost">
+          <path d="M160 176 Q104 160 86 96" fill="none" stroke-width="20" stroke-linecap="round"/>
+          <ellipse cx="300" cy="200" rx="152" ry="62"/>
+          <ellipse cx="200" cy="222" rx="56" ry="62"/>
+          <ellipse cx="418" cy="206" rx="62" ry="68"/>
+          <path d="M408 160 L462 92 L520 120 L476 214 Z"/>
+          <ellipse cx="500" cy="110" rx="50" ry="43"/>
+          <ellipse cx="550" cy="128" rx="40" ry="22"/>
+          <rect x="170" y="246" width="27" height="118" rx="13"/>
+          <rect x="400" y="236" width="27" height="128" rx="13"/>
+          <rect x="214" y="240" width="25" height="122" rx="12"/>
+          <rect x="442" y="238" width="24" height="126" rx="12"/>
+        </g>
+        <!-- organs -->
+        <path class="organ organ--heart" data-heart d="M424 214 c-10 -16 -32 -10 -30 8 c2 14 18 24 30 34 c12 -10 28 -20 30 -34 c2 -18 -20 -24 -30 -8 z"/>
+        <ellipse class="organ" cx="352" cy="210" rx="34" ry="22"/>
+        <!-- skeleton (spine & ribs are generated) -->
+        <g class="bones" filter="url(#boneBlur)">
+          <g data-spine></g>
+          <g data-ribs></g>
+          <!-- skull -->
+          <path d="M458 98 C468 66 520 60 540 84 L590 112 C594 122 588 132 576 134 L544 140 C520 152 482 150 464 132 C456 122 455 110 458 98 Z"/>
+          <circle cx="514" cy="100" r="11" class="hollow"/>
+          <path d="M472 146 L566 142" class="thin"/>
+          <path d="M552 134 l0 8 M562 132 l0 8 M572 130 l0 8 M542 136 l0 8" class="thin"/>
+          <!-- sternum -->
+          <path d="M452 246 Q410 262 360 252" class="thin"/>
+          <!-- scapula -->
+          <path d="M402 162 L436 170 L428 222 L414 222 Z" class="soft"/>
+          <!-- far front leg -->
+          <g class="far">
+            <path d="M448 220 L438 266 L446 352 L462 370"/>
+            <circle cx="438" cy="266" r="5"/><circle cx="446" cy="352" r="4"/>
+          </g>
+          <!-- near front leg -->
+          <path d="M424 220 L410 266 L414 352 L430 368"/>
+          <path d="M430 368 l10 2 M428 366 l12 -2" class="thin"/>
+          <circle cx="424" cy="220" r="7"/><circle cx="410" cy="266" r="6"/><circle cx="414" cy="352" r="5"/>
+          <!-- pelvis -->
+          <path d="M178 164 L232 176 L220 204 L186 196 Z" class="soft"/>
+          <!-- far hind leg -->
+          <g class="far">
+            <path d="M226 196 L248 250 L222 304 L226 352 L246 366"/>
+            <circle cx="248" cy="250" r="5"/><circle cx="222" cy="304" r="4"/>
+          </g>
+          <!-- near hind leg -->
+          <path d="M204 196 L222 250 L190 304 L184 354 L204 368"/>
+          <path d="M204 368 l10 0 M202 364 l12 -4" class="thin"/>
+          <circle cx="204" cy="196" r="8"/><circle cx="222" cy="250" r="6"/><circle cx="190" cy="304" r="5"/><circle cx="184" cy="354" r="4"/>
+        </g>
+        <!-- collar tag shows bright on film -->
+        <circle cx="474" cy="176" r="8" class="metal"/>
+        <!-- microchip between the shoulder blades -->
+        <g class="chip" data-chip filter="url(#glow)">
+          <rect x="404" y="146" width="20" height="6" rx="3" transform="rotate(-18 414 149)"/>
+        </g>
+      </svg>
+
+      <div class="xray__lens" data-lens aria-hidden="true">
+        <span class="xray__tick xray__tick--n"></span><span class="xray__tick xray__tick--s"></span>
+        <span class="xray__tick xray__tick--e"></span><span class="xray__tick xray__tick--w"></span>
+      </div>
+      <div class="xray__readout" data-readout role="status" aria-live="polite"></div>
+    </div>
+    <figcaption class="xray__caption">
+      <span>Röntgen, ultrahang és mikrochip-leolvasás helyben, a rendelőben.</span>
+      <a href="#szolgaltatasok" data-open-service="rontgen">Mit vizsgálunk röntgennel?</a>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- LIVE STATUS / ECG -->
+<section class="monitor" id="nyitva" aria-labelledby="monitor-title" data-state="loading">
+  <canvas class="monitor__ecg" data-ecg aria-hidden="true"></canvas>
+  <div class="monitor__inner">
+    <div class="monitor__now">
+      <p class="monitor__clock"><span data-clock>--:--</span> <span class="monitor__tz">Budapest</span></p>
+      <h2 id="monitor-title" class="monitor__title" data-status-title>Nézzük, nyitva vagyunk-e…</h2>
+      <p class="monitor__detail" data-status-detail></p>
+      <div class="monitor__actions" data-status-actions></div>
+    </div>
+    <div class="monitor__bpm" aria-hidden="true">
+      <span class="monitor__bpm-num" data-bpm>--</span>
+      <span class="monitor__bpm-lbl">ütés/perc</span>
+    </div>
+  </div>
+</section>
+
+<!-- 24h DIAL -->
+<section class="day" aria-labelledby="day-title">
+  <div class="day__head">
+    <h2 id="day-title" class="h2">Hová forduljon, napszak szerint</h2>
+    <p class="day__intro">Rendelési időn kívül sem marad ellátás nélkül. Válassza ki a napot, és a számlap megmutatja, kit érdemes hívni.</p>
+    <div class="seg" role="tablist" aria-label="Nap típusa">
+      <button role="tab" aria-selected="true" data-daytype="weekday">Hétköznap</button>
+      <button role="tab" aria-selected="false" data-daytype="saturday">Szombat</button>
+      <button role="tab" aria-selected="false" data-daytype="sunday">Vasárnap, ünnep</button>
+    </div>
+  </div>
+  <div class="day__body">
+    <div class="dial">
+      <svg viewBox="-160 -160 320 320" class="dial__svg" data-dial role="img" aria-label="24 órás számlap a rendelési időkkel és ügyeletekkel"></svg>
+      <div class="dial__center" aria-hidden="true">
+        <span class="dial__now" data-dial-now>--:--</span>
+        <span class="dial__now-lbl">most</span>
+      </div>
+    </div>
+    <ol class="legend" data-legend></ol>
+  </div>
+  <aside class="fees">
+    <h3 class="h3">Ügyeleti felár</h3>
+    <dl class="fees__list">
+      <div><dt>Hétvégén, nappal</dt><dd>25 000 Ft</dd></div>
+      <div><dt>Ünnepnapon, vagy ha a kezelés éjszakába nyúlik</dt><dd>35 000 Ft</dd></div>
+    </dl>
+    <p class="fees__note">Az ügyelet behívós rendszerű, csak sürgős esetekre: Solymár, Pilisvörösvár, Csobánka, Pomáz, Budakalász és Üröm rendelői közösen látják el. Szombaton 9 és 12 óra között ügyeleti díj nélkül fogadják Önt a pilisvörösvári Ligeti Állatorvosi Rendelőben.</p>
+  </aside>
+</section>
+
+<!-- SERVICES -->
+<section class="care" id="szolgaltatasok" aria-labelledby="care-title">
+  <div class="care__head">
+    <h2 id="care-title" class="h2">Ki a páciens?</h2>
+    <p class="care__intro">Válassza ki az állatát, és csak az ő ellátásait mutatjuk.</p>
+    <div class="species" role="group" aria-label="Szűrés faj szerint" data-species>
+      <button aria-pressed="true" data-sp="all">Mindenki</button>
+      <button aria-pressed="false" data-sp="kutya">Kutya</button>
+      <button aria-pressed="false" data-sp="macska">Macska</button>
+      <button aria-pressed="false" data-sp="nyul">Nyúl</button>
+      <button aria-pressed="false" data-sp="goreny">Görény</button>
+      <button aria-pressed="false" data-sp="malac">Tengerimalac</button>
+      <button aria-pressed="false" data-sp="baromfi">Baromfi</button>
+    </div>
+  </div>
+  <ul class="svc" data-services></ul>
+  <p class="care__foot">Nem találja, amit keres? Hívja a <a href="tel:+3626350698">+36 26 350-698</a> számot, és megmondjuk, tudunk-e segíteni.</p>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="csapat" aria-labelledby="team-title">
+  <h2 id="team-title" class="h2">Akik ellátják</h2>
+  <div class="chart">
+    <div class="chart__tabs" role="tablist" aria-label="Munkatársak" data-team-tabs></div>
+    <div class="chart__sheet" data-team-sheet role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="more" id="tobb" aria-labelledby="more-title">
+  <h2 id="more-title" class="visually-hidden">Kutyakozmetika, fizioterápia és partnerrendelő</h2>
+  <article class="more__item more__item--groom">
+    <img src="https://uromiallatorvos.hu/wp-content/uploads/2023/09/kutyakozmetika-urom-225x300.jpg" alt="Frissen nyírt kutya a kozmetikában" loading="lazy" width="225" height="300">
+    <div>
+      <h3 class="h3">Kutyakozmetika</h3>
+      <p>Fürdetés, nyírás, trimmelés Ásványi Tímeánál, a rendelő épületében. Ha a bőr vagy a fül gondot jelez, az orvos néhány lépésnyire van.</p>
+      <p class="more__cta">Bejelentkezés 8 és 18 óra között: <a href="tel:+36302318746">+36 30 231-8746</a></p>
+    </div>
+  </article>
+  <article class="more__item more__item--physio">
+    <img src="https://uromiallatorvos.hu/wp-content/uploads/2023/09/uromi-kutya-fizioterapia-3-225x300.jpg" alt="Kutya fizioterápiás kezelés közben" loading="lazy" width="225" height="300">
+    <div>
+      <h3 class="h3">Kutya-fizioterápia</h3>
+      <p>Műtét utáni rehabilitáció, ízületi panaszok, idős kutyák mozgásának megőrzése. A terápiát az orvosi állapotfelméréshez igazítjuk.</p>
+      <p class="more__cta"><a href="https://uromiallatorvos.hu/kutya-fizioterapia/" target="_blank" rel="noopener">A fizioterápiáról bővebben</a></p>
+    </div>
+  </article>
+  <article class="more__item more__item--partner">
+    <div class="more__map" aria-hidden="true">
+      <svg viewBox="0 0 200 140">
+        <path d="M20 110 C60 90 80 60 120 52 S180 40 190 20" class="route"/>
+        <circle cx="20" cy="110" r="7" class="pin pin--a"/>
+        <circle cx="190" cy="20" r="7" class="pin pin--b"/>
+        <text x="32" y="128">Üröm</text>
+        <text x="118" y="16">Pilisvörösvár</text>
+      </svg>
+    </div>
+    <div>
+      <h3 class="h3">Szombaton Pilisvörösváron</h3>
+      <p>Társrendelőnk, a Ligeti Állatorvosi Rendelő szombaton 9 és 12 óra között fogadja az ürömi pácienseket is, ügyeleti felár nélkül.</p>
+      <p class="more__cta"><a href="https://vorosvariallatorvos.hu/" target="_blank" rel="noopener">A pilisvörösvári rendelő oldala</a></p>
+    </div>
+  </article>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kapcsolat" aria-labelledby="contact-title">
+  <div class="contact__info">
+    <h2 id="contact-title" class="h2">Itt talál minket</h2>
+    <address>
+      <p class="contact__addr">2096 Üröm,<br>Dózsa György út 9.</p>
+      <dl class="contact__list">
+        <div><dt>Rendelő</dt><dd><a href="tel:+3626350698">+36 26 350-698</a></dd></div>
+        <div><dt>Mobil</dt><dd><a href="tel:+36309909045">+36 30 990-9045</a></dd></div>
+        <div><dt>Ügyelet</dt><dd><a href="tel:+36309241520">+36 30 924-1520</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:uromiallatorvos@gmail.com">uromiallatorvos@gmail.com</a></dd></div>
+      </dl>
+    </address>
+    <div class="contact__hours">
+      <h3 class="h3">Rendelési idő</h3>
+      <p>Hétfő–péntek: 9–12 és 16–18<br>Szombat, vasárnap: zárva</p>
+      <p class="contact__small">Műtétre telefonon, rendelési időben lehet időpontot kérni. Oltást, chipezést, útlevelet és hasonló ellátást online is foglalhat, akár hétvégén is.</p>
+    </div>
+    <div class="contact__actions">
+      <a class="btn btn--solid" href="https://uromiallatorvosirendelo.booked4.us/public/" target="_blank" rel="noopener">Időpontot foglalok online</a>
+      <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C3%9Cr%C3%B6m%2C+D%C3%B3zsa+Gy%C3%B6rgy+%C3%BAt+9" target="_blank" rel="noopener">Útvonalat tervezek</a>
+    </div>
+  </div>
+  <div class="contact__map">
+    <iframe title="Az Ürömi Állatorvosi Rendelő a térképen" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=%C3%9Cr%C3%B6m%2C%20D%C3%B3zsa%20Gy%C3%B6rgy%20%C3%BAt%209&amp;z=16&amp;output=embed"></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__row">
+    <p class="foot__brand">Ürömi Állatorvosi Rendelő</p>
+    <nav class="foot__links" aria-label="Egyéb oldalak">
+      <a href="https://www.facebook.com/UromiAllatorvosiRendelo" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://uromiallatorvos.hu/virtualis-seta/" target="_blank" rel="noopener">Virtuális séta a rendelőben</a>
+      <a href="https://uromiallatorvos.hu/aktualis-akcio/" target="_blank" rel="noopener">Aktuális akció</a>
+      <a href="https://allatorvos-rendelok.hu/" target="_blank" rel="noopener">Hírlevél</a>
+      <a href="https://uromiallatorvos.hu/impresszum/" target="_blank" rel="noopener">Impresszum</a>
+      <a href="https://uromiallatorvos.hu/adatkezelesi/" target="_blank" rel="noopener">Adatkezelési tájékoztató</a>
+    </nav>
+  </div>
+  <p class="foot__note">Bankkártyával is fizethet. Ünnepnapokon a nyitvatartás eltérhet, indulás előtt érdemes telefonon egyeztetni.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
