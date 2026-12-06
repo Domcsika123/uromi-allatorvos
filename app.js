@@ -312,12 +312,7 @@
       if (e.key === "ArrowRight") { vel = -14; auto = false; hint.classList.add("is-gone"); }
     });
     addEventListener("resize", measure);
-    const tabs = $$("[data-pano]");
-    tabs.forEach(b => b.addEventListener("click", () => {
-      tabs.forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-      load(b.dataset.pano);
-    }));
-    load(tabs[0].dataset.pano);
+    load(view.dataset.src);
     new IntersectionObserver(es => es.forEach(e => {
       cancelAnimationFrame(raf); if (e.isIntersecting) { measure(); raf = requestAnimationFrame(tick); }
     })).observe(view);
@@ -408,10 +403,7 @@
   (() => {
     const dock = $("[data-dock]"), hero = $(".t-hero"), cta = $(".bigcta");
     if (!dock || !hero) return;
-    let pastHero = false, atFoot = false;
-    const set = () => dock.classList.toggle("is-on", pastHero && !atFoot);
-    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; set(); }).observe(hero);
-    new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; set(); }).observe($(".foot"));
+    dock.classList.add("is-on");
   })();
 
   renderStatus();
